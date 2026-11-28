@@ -3,7 +3,7 @@ import { backgrounds } from '../../../assets/images';
 import { FluidReveal } from '../../atoms';
 import type { BackgroundProps } from './index.types';
 
-const Background = ({ reveal = false }: BackgroundProps) => {
+const Background = ({ reveal = false, className }: BackgroundProps) => {
     const [set] = useState(() =>
         backgrounds[Math.floor(Math.random() * backgrounds.length)]
     );
@@ -23,7 +23,7 @@ const Background = ({ reveal = false }: BackgroundProps) => {
         <img
             src={set.tinted}
             alt=""
-            className="pointer-events-none fixed inset-0 -z-20 h-full w-full object-cover"
+            className={`${className} pointer-events-none fixed inset-0 -z-20 h-full w-full object-cover`}
         />
     );
 };

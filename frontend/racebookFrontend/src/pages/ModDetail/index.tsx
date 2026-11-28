@@ -36,14 +36,22 @@ const ModDetail = () => {
 
     return (
         <div className="flex justify-center gap-12 px-10 py-10 min-h-[calc(100vh-4rem)]">
-            <Background reveal={false} />
+            <Background reveal={false} className="blur-xs" />
 
-            <div className="flex flex-col items-center justify-center gap-6 w-1/2">
+            <div className="flex items-center w-1/2">
+                <img
+                    src={mod.previewImageUrl}
+                    alt={mod.title}
+                    className="aspect-video h-[75%] object-cover rounded-xl"
+                />
+            </div>
+
+            <div className="flex flex-col items-start justify-center gap-12 w-1/5">
                 <div className="flex flex-col gap-2">
-                    <h1 className="text-5xl font-bold text-white">{mod.title}</h1>
+                    <h1 className="text-6xl text-left font-bold text-white drop-shadow-[0_0_4px_rgba(0,0,0,1)]">{mod.title}</h1>
 
-                    <div className="flex justify-center gap-8">
-                        <p className="text-gray-100">@{mod.creator}</p>
+                    <div className="flex justify-left gap-8">
+                        <p className="text-white drop-shadow-[0_0_4px_rgba(0,0,0,1)]">@{mod.creator}</p>
 
                         <span
                             className="inline-flex self-start px-4 py-1 text-[10px] font-bold tracking-wide text-white rounded-full"
@@ -52,12 +60,13 @@ const ModDetail = () => {
                             {mod.type}
                         </span>
                     </div>
+                    <div className="flex gap-6 text-sm text-white">
+                        <p className="drop-shadow-[0_0_4px_rgba(0,0,0,1)]">Uploaded {new Date(mod.uploadDate).toLocaleDateString()}</p>
+                        <p className="drop-shadow-[0_0_4px_rgba(0,0,0,1)]">Last edited {new Date(mod.editDate).toLocaleDateString()}</p>
+                    </div>
                 </div>
-                <div className="flex gap-6 text-sm text-gray-200">
-                    <p>Uploaded {new Date(mod.uploadDate).toLocaleDateString()}</p>
-                    <p>Last edited {new Date(mod.editDate).toLocaleDateString()}</p>
-                </div>
-                <p className="text-sm text-gray-300">
+
+                <p className="text-lg text-left text-white drop-shadow-[0_0_4px_rgba(0,0,0,1)]">
                     {mod.description}
                 </p>
                 <button
@@ -66,14 +75,6 @@ const ModDetail = () => {
                 >
                     Download
                 </button>
-            </div>
-
-            <div className="flex items-center w-1/2">
-                <img
-                    src={mod.previewImageUrl}
-                    alt={mod.title}
-                    className="aspect-video h-[75%] object-cover rounded-xl"
-                />
             </div>
         </div>
     );
