@@ -81,8 +81,10 @@ const MyMods = () => {
     return (
         <div className="px-6 py-8">
             <Background reveal={false} />
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex justify-center mb-6">
                 <h1 className="text-[40px] font-bold text-white">My Mods</h1>
+            </div>
+            <div className="flex justify-start px-27 center mb-6">
                 <button
                     onClick={handleUploadClick}
                     className={`px-4 py-2 bg-[${PRIMARY_BUTTON_COLOUR}] hover:bg-[${PRIMARY_BUTTON_HOVER_COLOUR}] text-sm text-white rounded`}
