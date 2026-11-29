@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth';
-import { racebookLogo } from '../../../assets/images';
+import { logo } from '../../../assets/images';
 
 const Navbar = () => {
     const { user, isAuthenticated, logout } = useAuth();
@@ -9,7 +9,7 @@ const Navbar = () => {
         <nav className="flex flex-row items-center justify-around h-16">
             <div className="flex items-center justify-center flex-row h-full w-1/3">
                 <Link to="/">
-                    <img src={racebookLogo} alt="Racebook logo" className="h-8 w-auto" />
+                    <img src={logo} alt="Racebook logo" className="h-8 w-auto" />
                 </Link>
             </div>
             <div className="flex items-center justify-center gap-8 h-full w-1/3">
